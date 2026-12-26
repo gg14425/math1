@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EventUp : les événements en Tunisie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <header>
+    <a class="logo" href="#/">Event<span>Up</span></a>
+    <nav>
+      <a href="#/">Événements</a>
+      <a href="#/favoris">Favoris <b id="favCount">0</b></a>
+      <a href="#/inscriptions">Inscriptions</a>
+    </nav>
+  </header>
+
+  <section class="weatherbar">
+    <form id="cityForm">
+      <input class="form-control" id="cityInput" placeholder="Votre ville (ex. Sousse)" aria-label="Ville" required>
+      <button class="btn btn-light">Météo</button>
+    </form>
+    <p id="cityStatus" role="status">Chargement de la météo…</p>
+    <div class="controls">
+      <label>Aperçu
+        <select class="form-select" id="fxSelect">
+          <option value="auto">Automatique</option>
+          <option value="clear">Soleil</option>
+          <option value="cloud">Nuages</option>
+          <option value="rain">Pluie</option>
+          <option value="storm">Orage</option>
+          <option value="wind">Vent fort</option>
+          <option value="night">Nuit</option>
+          <option value="snow">Neige</option>
+          <option value="heat">Canicule</option>
+        </select>
+      </label>
+      <button class="btn btn-light" id="animToggle" type="button">Arrêter l'animation</button>
+    </div>
+  </section>
+
+  <main id="app"></main>
+
+  <footer>Projet étudiant : événements et inscriptions fictifs. Météo : Open-Meteo.</footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script src="js/extras.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/tour.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/weatherplay.js"></script>
+</body>
+</html>
